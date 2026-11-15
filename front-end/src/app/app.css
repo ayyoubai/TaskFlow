@@ -1,0 +1,73 @@
+
+/* Global */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f5f5f4;
+  color: #292524;
+  line-height: 1.7;
+}
+
+/* Heading */
+h1 {
+  color: #3f6212;
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+/* Buttons */
+button {
+  padding: 12px 26px;
+  margin: 6px;
+  border: 1px solid #3f6212;
+  border-radius: 12px;
+  background-color: #3f6212;
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover:not(:disabled) {
+  background-color: #65a30d;
+  border-color: #65a30d;
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  background-color: #a8a29e;
+  border-color: #a8a29e;
+  color: #e7e5e4;
+  cursor: not-allowed;
+}
+
+/* Sidebar */
+aside {
+  padding: 24px;
+  background-color: #ffffff;
+  border: 1px solid #e7e5e4;
+  border-radius: 14px;
+}
+
+aside a {
+  display: inline-block;
+  margin-right: 22px;
+  color: #57534e;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+aside a:hover {
+  color: #65a30d;
+}
