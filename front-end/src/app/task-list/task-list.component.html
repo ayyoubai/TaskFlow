@@ -1,0 +1,28 @@
+<section class="task-list">
+  <h2>Mes taches avec Signals</h2>
+
+  <form class="add-task" (ngSubmit)="addTask()">
+    <input type="text" name="taskTitle" [(ngModel)]="newTaskTitle"
+      placeholder="Ex. Reviser les signals" aria-label="Nouvelle tache" />
+    <button type="submit">Ajouter</button>
+  </form>
+
+  @if (tasks().length === 0) {
+    <p class="empty">Aucune tache pour l'instant.</p>
+  } @else {
+    <ul>
+      @for (task of tasks(); track task.id) {
+        <li [class.completed]="task.completed">
+          <label>
+            <input type="checkbox" [checked]="task.completed" (change)="toggleTask(task.id)" />
+            <span>{{ task.title }}</span>
+          </label>
+          <button type="button" class="delete" (click)="deleteTask(task.id)">Supprimer</button>
+        </li>
+      }
+    </ul>
+  }
+  <button type="button" class="clear" (click)="clearTasks()" [disabled]="tasks().length === 0">
+    Vider la liste (set)
+  </button>
+</section>
