@@ -1,73 +1,184 @@
+/* Mise en page générale de l'application : header, main, footer */
 
-/* Global */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
-body {
-  font-family: 'Poppins', sans-serif;
-  background-color: #f5f5f4;
-  color: #292524;
-  line-height: 1.7;
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid var(--color-border);
+  backdrop-filter: blur(10px);
 }
 
-/* Heading */
-h1 {
-  color: #3f6212;
-  font-size: 30px;
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.85rem;
+}
+
+.brand {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+
+  h1 {
+    font-size: 1.15rem;
+    color: var(--color-primary);
+  }
+}
+
+.brand-logo {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
   font-weight: 700;
-  margin-bottom: 24px;
-}
-
-/* Buttons */
-button {
-  padding: 12px 26px;
-  margin: 6px;
-  border: 1px solid #3f6212;
+  color: #fff;
+  background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
   border-radius: 12px;
-  background-color: #3f6212;
-  color: #ffffff;
-  font-family: 'Poppins', sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
 }
 
-button:hover:not(:disabled) {
-  background-color: #65a30d;
-  border-color: #65a30d;
-  transform: translateY(-2px);
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+
+  a {
+    padding: 0.45rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-muted);
+    border-radius: 999px;
+    transition:
+      color 0.2s,
+      background-color 0.2s;
+
+    &:hover {
+      color: var(--color-primary);
+      background-color: var(--color-primary-soft);
+    }
+  }
 }
 
-button:disabled {
-  background-color: #a8a29e;
-  border-color: #a8a29e;
-  color: #e7e5e4;
-  cursor: not-allowed;
+.header-actions {
+  display: flex;
+  gap: 0.4rem;
+
+  button {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.8rem;
+  }
 }
 
-/* Sidebar */
-aside {
-  padding: 24px;
-  background-color: #ffffff;
-  border: 1px solid #e7e5e4;
-  border-radius: 14px;
+/* ---------- Contenu principal ---------- */
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding-block: 2.5rem;
 }
 
-aside a {
-  display: inline-block;
-  margin-right: 22px;
-  color: #57534e;
-  font-family: 'Poppins', sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
-  transition: color 0.3s ease;
+.section {
+  scroll-margin-top: 90px;
 }
 
-aside a:hover {
-  color: #65a30d;
+/* ---------- Footer ---------- */
+.site-footer {
+  margin-top: auto;
+  padding-block: 2rem;
+  color: #d6d3d1;
+  background-color: #1c1917;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.footer-brand-block {
+  max-width: 340px;
+}
+
+.footer-brand {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.footer-text {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  color: #a8a29e;
+}
+
+.footer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+
+  a {
+    font-size: 0.85rem;
+    color: #d6d3d1;
+    transition: color 0.2s;
+
+    &:hover {
+      color: #a3e635;
+    }
+  }
+}
+
+.footer-copy {
+  width: 100%;
+  padding-top: 1.25rem;
+  font-size: 0.8rem;
+  color: #78716c;
+  text-align: center;
+  border-top: 1px solid #292524;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+  .header-inner {
+    justify-content: space-between;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .section {
+    scroll-margin-top: 130px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-actions button {
+    padding: 0.45rem 0.7rem;
+    font-size: 0.75rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .footer-copy {
+    text-align: left;
+  }
 }

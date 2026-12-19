@@ -1,29 +1,54 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true">✓</span>
+      <h1>{{ title }}</h1>
+    </div>
 
-<header>
-  <h1>{{ title }}</h1>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="#home">Accueil</a>
+      <a href="#tasks">Tâches</a>
+      <a href="#profile">Profil</a>
+      <a href="#about">À propos</a>
+    </nav>
 
-  <button (click)="rename()">Renommer</button>
-
-  <button [disabled]="!canDelete">
-    Supprimer
-  </button>
+    <div class="header-actions">
+      <button type="button" (click)="rename()">Renommer</button>
+      <button type="button" [disabled]="!canDelete">Supprimer</button>
+    </div>
+  </div>
 </header>
 
-<app-task-list></app-task-list>
+<main class="container page">
+  <section id="home" class="section">
+    <app-home></app-home>
+  </section>
 
-<aside>
-  <a href="#home">Home</a>
-  <a href="#about">About</a>
-</aside>
+  <section id="tasks" class="section">
+    <app-task-list></app-task-list>
+  </section>
 
-<section id="home">
-  <app-home></app-home>
-</section>
+  <section id="about" class="section">
+    <app-about></app-about>
+  </section>
+</main>
 
-<section id="about">
-  <app-about></app-about>
-</section>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand-block">
+      <p class="footer-brand">TaskFlow</p>
+      <p class="footer-text">
+        Petit projet Angular pour apprendre les composants, les Signals et les formulaires.
+      </p>
+    </div>
 
-<footer>
-  Developed by ELMAHI Ayyoub @2027
+    <nav class="footer-nav" aria-label="Liens de pied de page">
+      <a href="#home">Accueil</a>
+      <a href="#tasks">Tâches</a>
+      <a href="#profile">Profil</a>
+      <a href="#about">À propos</a>
+    </nav>
+
+    <p class="footer-copy">Développé par ELMAHI Ayyoub · 2027</p>
+  </div>
 </footer>
