@@ -1,4 +1,7 @@
-# TaskFlow
+# TaskFlow · Front-end Angular
+
+> Documentation technique détaillée de l'application Angular.
+> Vue d'ensemble du projet : [README principal](../README.md).
 
 Application web d'apprentissage construite avec **Angular 22** (composants standalone, Signals, formulaires template-driven).
 Elle permet de gérer une liste de tâches et de compléter un profil utilisateur.
@@ -135,6 +138,7 @@ Les tests unitaires utilisent [Vitest](https://vitest.dev/).
 - **Ajout** d'un `output<Profile>()` dans `ProfileForm` : l'enfant envoie le profil validé au parent.
 - **Ajout** d'un signal `lastProfile` dans `App` : le parent stocke et affiche le profil reçu.
 - **Suppression** du message de succès local du formulaire (c'est le parent qui l'affiche maintenant).
+- **Réorganisation** des README : la racine du repo contient la vue d'ensemble, ce fichier la documentation technique.
 
 ### 2026-12-19 · Layout et composants
 
