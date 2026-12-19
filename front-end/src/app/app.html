@@ -28,6 +28,16 @@
     <app-task-list></app-task-list>
   </section>
 
+  <section id="profile" class="section">
+    <app-profile-form (profileSaved)="onProfileSaved($event)"></app-profile-form>
+
+    @if (lastProfile(); as profile) {
+      <p class="saved-profile">
+        ✓ Profil reçu par le parent : <strong>{{ profile.name }}</strong> ({{ profile.email }})
+      </p>
+    }
+  </section>
+
   <section id="about" class="section">
     <app-about></app-about>
   </section>

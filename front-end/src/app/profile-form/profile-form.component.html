@@ -1,0 +1,55 @@
+<form class="card" (ngSubmit)="submit()">
+  <header class="card__header">
+    <h2>Mon profil</h2>
+    <p>Email avec <strong>Signals</strong> · Nom avec <strong>ngModel</strong></p>
+  </header>
+
+  <!-- EMAIL : Signals -->
+  <div class="field" [class.field--error]="emailError()">
+    <label for="email">Email <span class="tag tag--signal">signal</span></label>
+    <input
+      id="email"
+      type="email"
+      placeholder="nom@domaine.com"
+      autocomplete="email"
+      [value]="email()"
+      (input)="onEmailInput($event)"
+    />
+    @if (emailError()) {
+      <small class="hint hint--error">{{ emailError() }}</small>
+    } @else if (emailValid()) {
+      <small class="hint hint--ok">✓ Email valide</small>
+    }
+  </div>
+
+  <!-- NOM : ngModel (Model) -->
+  <div class="field">
+    <label for="name">Nom <span class="tag tag--model">ngModel</span></label>
+    <input
+      id="name"
+      name="name"
+      type="text"
+      placeholder="Votre nom"
+      autocomplete="name"
+      [(ngModel)]="name"
+      required
+      #nameCtrl="ngModel"
+    />
+    @if (nameCtrl.invalid && (nameCtrl.dirty || nameCtrl.touched)) {
+      <small class="hint hint--error">Le nom est obligatoire.</small>
+    }
+  </div>
+
+  <!-- Aperçu en direct -->
+  <div class="preview">
+    <span class="preview__label">Aperçu</span>
+    <span class="preview__value">
+      {{ name || 'Nom…' }} · {{ email() || 'email…' }}
+    </span>
+  </div>
+
+  <div class="actions">
+    <button type="submit" class="btn btn--primary">Enregistrer</button>
+    <button type="button" class="btn btn--ghost" (click)="reset()">Réinitialiser</button>
+  </div>
+</form>

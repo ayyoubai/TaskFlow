@@ -93,6 +93,16 @@
   scroll-margin-top: 90px;
 }
 
+.saved-profile {
+  margin-top: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.85rem;
+  color: #166534;
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: var(--radius-sm);
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   margin-top: auto;

@@ -1,13 +1,15 @@
 
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Home } from './home/home.component';
 import { About } from './about/about.component';
 import { TaskList } from './task-list/task-list.component';
+import { ProfileForm } from './profile-form/profile-form.component';
+import { Profile } from './models/profile.model';
 import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [Home, About, TaskList,RouterLink],
+  imports: [Home, About, TaskList, ProfileForm, RouterLink],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -17,8 +19,15 @@ export class App {
 
   canDelete = false;
 
+  // Le parent garde le dernier profil reçu de l'enfant.
+  lastProfile = signal<Profile | null>(null);
+
   rename() {
     this.title = 'Mes tâches';
+  }
+
+  onProfileSaved(profile: Profile) {
+    this.lastProfile.set(profile);
   }
 
 }

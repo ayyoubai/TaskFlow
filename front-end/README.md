@@ -1,59 +1,152 @@
-# FrontEnd
+# TaskFlow
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.5.
+Application web d'apprentissage construite avec **Angular 22** (composants standalone, Signals, formulaires template-driven).
+Elle permet de gérer une liste de tâches et de compléter un profil utilisateur.
 
-## Development server
+## Sommaire
 
-To start a local development server, run:
+- [Aperçu](#aperçu)
+- [Fonctionnalités](#fonctionnalités)
+- [Ce qui a été mis en pratique](#ce-qui-a-été-mis-en-pratique)
+- [Structure du projet](#structure-du-projet)
+- [Démarrer le projet](#démarrer-le-projet)
+- [Tests](#tests)
+- [Journal des modifications](#journal-des-modifications)
 
-```bash
-ng serve
+## Aperçu
+
+| Section | Contenu |
+| --- | --- |
+| **Accueil** | Carte de bienvenue avec badge, description et boutons de navigation |
+| **Tâches** | Liste de tâches réactive : ajouter, cocher, supprimer, vider |
+| **Profil** | Formulaire avec email (Signals) et nom (ngModel) + validation |
+| **À propos** | Présentation des notions utilisées dans le projet |
+
+La page est structurée avec un **header sticky**, un **main** et un **footer**, et est **responsive** (mobile, tablette, desktop).
+
+## Fonctionnalités
+
+- **Gestion des tâches** (Signals)
+  - Ajouter une tâche (`update`)
+  - Cocher / décocher une tâche (`update` + `map`)
+  - Supprimer une tâche (`update` + `filter`)
+  - Vider la liste (`set`)
+  - Compteur de tâches en direct
+  - `effect()` qui journalise les changements du signal
+
+- **Formulaire de profil**
+  - Email géré par un **signal** + validation avec `computed()` (format `nom@domaine.com`)
+  - Nom géré par **ngModel** (`[(ngModel)]`) avec validation `required`, `dirty`, `touched`
+  - Aperçu en direct des valeurs
+  - Enregistrement conditionnel + réinitialisation
+  - Le profil validé est **envoyé au parent** via `output()` : `ProfileForm` (enfant) → `App` (parent)
+
+- **Interface**
+  - Design system simple : variables CSS (couleurs, rayons, ombres)
+  - Header avec navigation par ancres et actions (renommer / supprimer)
+  - Footer avec liens et crédit
+  - Entièrement responsive
+
+## Ce qui a été mis en pratique
+
+| Notion Angular | Où |
+| --- | --- |
+| `@Component` standalone | Tous les composants |
+| `signal()` | `task-list`, `profile-form` |
+| `computed()` | Validation de l'email, message d'erreur |
+| `effect()` | Journalisation des tâches |
+| `set()` / `update()` | Liste des tâches |
+| `@if` / `@for` (nouvelle syntaxe) | Templates |
+| `[(ngModel)]` (FormsModule) | Nom du profil, nouvelle tâche |
+| Validation template-driven (`ngModel`, `required`, `errors`) | Formulaire de profil |
+| `output()` (communication enfant → parent) | `ProfileForm` → `App` |
+| Pipe personnalisé | `task-color-pipe.ts` |
+| Interpolation & property binding | Tous les templates |
+| Styles SCSS scopés + variables CSS | Tous les composants |
+| Responsive (media queries, `clamp()`) | Styles globaux et composants |
+
+## Structure du projet
+
+```
+front-end/
+├── src/
+│   ├── styles.css                     # Styles globaux + variables de design
+│   ├── index.html
+│   ├── main.ts
+│   └── app/
+│       ├── app.ts                     # Composant racine
+│       ├── app.html                   # Header / main / footer
+│       ├── app.css                    # Mise en page générale
+│       ├── app.config.ts
+│       ├── app.routes.ts
+│       ├── home/                      # Section Accueil
+│       ├── about/                     # Section À propos
+│       ├── task-list/                 # Liste de tâches (Signals)
+│       ├── profile-form/              # Formulaire (Signal + ngModel)
+│       ├── models/
+│       │   └── profile.model.ts        # Modèle de données Profile
+│       └── pipes/
+│           └── task-color-pipe.ts     # Pipe personnalisé
+├── angular.json
+├── package.json
+└── README.md
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Démarrer le projet
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Prérequis : Node.js et npm.
 
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Puis ouvrez [http://localhost:4200](http://localhost:4200). L'application se recharge automatiquement à chaque modification.
+
+### Générer un composant
 
 ```bash
-ng generate --help
+ng generate component nom-du-composant
 ```
 
-## Building
-
-To build the project run:
+### Build
 
 ```bash
-ng build
+npm run build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Les fichiers compilés sont générés dans `dist/`.
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Tests
 
 ```bash
-ng test
+npm test
 ```
 
-## Running end-to-end tests
+Les tests unitaires utilisent [Vitest](https://vitest.dev/).
 
-For end-to-end (e2e) testing, run:
+> ⚠️ `app.spec.ts` attend encore `Hello, front-end` et échoue : c'est un test resté de la génération initiale du projet, à mettre à jour.
 
-```bash
-ng e2e
-```
+## Journal des modifications
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### 2026-12-19 · Formulaire de profil → parent
 
-## Additional Resources
+- **Ajout** du modèle `Profile` (`src/app/models/profile.model.ts`).
+- **Ajout** d'un `output<Profile>()` dans `ProfileForm` : l'enfant envoie le profil validé au parent.
+- **Ajout** d'un signal `lastProfile` dans `App` : le parent stocke et affiche le profil reçu.
+- **Suppression** du message de succès local du formulaire (c'est le parent qui l'affiche maintenant).
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### 2026-12-19 · Layout et composants
+
+- **Ajout** du composant `profile-form` : email avec Signals (`signal`, `computed`) et nom avec `ngModel`.
+- **Ajout** du header et du footer avec liens de navigation.
+- **Refonte** de `app.html` en structure sémantique `header` / `main` / `footer`.
+- **Ajout** des sections `#home`, `#tasks`, `#profile`, `#about`.
+- **Amélioration** du style de tous les composants (thème vert cohérent, cartes, ombres).
+- **Ajout** d'un système de variables CSS global dans `styles.css`.
+- **Responsive** complet : points de rupture à 720px, 560px et 480px.
+- **Déplacement** des styles globaux de `app.css` vers `styles.css`.
+
+---
+
+Développé par **ELMAHI Ayyoub** · 2027
