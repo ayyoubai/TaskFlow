@@ -103,6 +103,11 @@
   border-radius: var(--radius-sm);
 }
 
+.modal-email {
+  margin-top: 0.4rem;
+  color: var(--color-muted);
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   margin-top: auto;

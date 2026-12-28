@@ -46,6 +46,12 @@ La page est structurée avec un **header sticky**, un **main** et un **footer**,
   - Enregistrement conditionnel + réinitialisation
   - Le profil validé est **envoyé au parent** via `output()` : `ProfileForm` (enfant) → `App` (parent)
 
+- **Modale réutilisable** (`Modal`)
+  - Titre reçu par `input()` : `<app-modal title="...">`
+  - Contenu HTML projeté par le parent avec `<ng-content />`
+  - Fermeture par le bouton ✕, le clic sur le fond ou l'événement `(closed)`
+  - Utilisée dans `App` pour confirmer l'enregistrement du profil
+
 - **Interface**
   - Design system simple : variables CSS (couleurs, rayons, ombres)
   - Header avec navigation par ancres et actions (renommer / supprimer)
@@ -66,6 +72,8 @@ La page est structurée avec un **header sticky**, un **main** et un **footer**,
 | `[(ngModel)]` (FormsModule) | Nom du profil, nouvelle tâche |
 | Validation template-driven (`ngModel`, `required`, `errors`) | Formulaire de profil |
 | `output()` (communication enfant → parent) | `ProfileForm` → `App` |
+| `input()` (données parent → enfant) | `Modal` (titre) |
+| `<ng-content />` (projection de contenu) | `Modal` utilisé dans `App` |
 | Pipe personnalisé | `task-color-pipe.ts` |
 | Interpolation & property binding | Tous les templates |
 | Styles SCSS scopés + variables CSS | Tous les composants |
@@ -92,6 +100,7 @@ front-end/
 │       ├── models/
 │       │   ├── profile.model.ts        # Modèle de données Profile
 │       │   └── task.model.ts           # Modèle de données Task
+│       ├── modal/                     # Modale réutilisable (input + ng-content)
 │       ├── services/
 │       │   └── task.service.ts         # Service partagé de gestion des tâches
 │       └── pipes/
@@ -135,6 +144,13 @@ npm test
 Les tests unitaires utilisent [Vitest](https://vitest.dev/).
 
 ## Journal des modifications
+
+### 2026-12-28 · ng-content et composant Modal réutilisable
+
+- **Ajout** du composant `Modal` (`src/app/modal/`) : titre via `input()`, contenu projeté via `<ng-content />`.
+- **Ajout** d'un événement `closed` (`output()`) : fermeture par le bouton, le fond ou le parent.
+- **Utilisation** de `<app-modal>` dans `App` pour confirmer l'enregistrement du profil.
+- **Ajout** d'un signal `modalOpen` dans `App`.
 
 ### 2026-12-28 · Service TaskService et injection de dépendances
 

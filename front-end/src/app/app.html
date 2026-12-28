@@ -33,7 +33,7 @@
 
     @if (lastProfile(); as profile) {
       <p class="saved-profile">
-        ✓ Profil reçu par le parent : <strong>{{ profile.name }}</strong> ({{ profile.email }})
+        Dernier profil enregistré : <strong>{{ profile.name }}</strong> ({{ profile.email }})
       </p>
     }
   </section>
@@ -42,6 +42,15 @@
     <app-about></app-about>
   </section>
 </main>
+
+@if (modalOpen() && lastProfile(); as profile) {
+  <app-modal title="Profil enregistré" (closed)="closeModal()">
+    <p>
+      Le profil de <strong>{{ profile.name }}</strong> a bien été enregistré.
+    </p>
+    <p class="modal-email">Email : {{ profile.email }}</p>
+  </app-modal>
+}
 
 <footer class="site-footer">
   <div class="container footer-inner">
