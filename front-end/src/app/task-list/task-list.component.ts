@@ -1,31 +1,24 @@
-import { Component, effect, signal } from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-
-interface Task {
-  id: number;
-  title: string;
-  completed: boolean;
-}
+import { TaskService } from '../services/task.service';
 
 @Component({
   selector: 'app-task-list',
   standalone: true,
   imports: [FormsModule],
   templateUrl: './task-list.component.html',
-  styleUrl: './task-list.component.scss'
+  styleUrl: './task-list.component.scss',
 })
 export class TaskList {
-  // La liste est reactive : dans le HTML, on la lit avec tasks().
-  readonly tasks = signal<Task[]>([]);
+  // On récupère le service partagé (une seule instance dans l'application).
+  private taskService = inject(TaskService);
+
+  // Le composant lit la liste, le service gère les données.
+  readonly tasks = this.taskService.tasks;
+
   newTaskTitle = '';
 
   constructor() {
-    // set() remplace toute la valeur du signal : ici, l'initialisation.
-    this.tasks.set([
-      { id: 1, title: 'Lire le cours Angular', completed: false },
-      { id: 2, title: 'Installer le CLI', completed: false }
-    ]);
-
     // effect() se relance chaque fois que tasks() change.
     effect(() => {
       console.log(`Le signal tasks a change : ${this.tasks().length} tache(s).`);
@@ -33,39 +26,19 @@ export class TaskList {
   }
 
   addTask(): void {
-    const title = this.newTaskTitle.trim();
-    if (!title) return;
-
-    // update() recoit l'ancienne liste et retourne une nouvelle liste.
-    // ...previousTasks garde les taches deja presentes.
-    this.tasks.update((previousTasks) => [
-      ...previousTasks,
-      {
-        id: Date.now(),
-        title,
-        completed: false
-      }
-    ]);
+    this.taskService.add(this.newTaskTitle);
     this.newTaskTitle = '';
   }
 
   toggleTask(taskId: number): void {
-    this.tasks.update((previousTasks) =>
-      previousTasks.map((task) =>
-        task.id === taskId ? { ...task, completed: !task.completed } : task
-      )
-    );
+    this.taskService.toggle(taskId);
   }
 
   deleteTask(taskId: number): void {
-    // update() conserve toutes les taches sauf celle a supprimer.
-    this.tasks.update((previousTasks) =>
-      previousTasks.filter((task) => task.id !== taskId)
-    );
+    this.taskService.remove(taskId);
   }
 
   clearTasks(): void {
-    // set() remplace entierement la liste par une liste vide.
-    this.tasks.set([]);
+    this.taskService.clear();
   }
 }

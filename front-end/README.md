@@ -29,13 +29,15 @@ La page est structurée avec un **header sticky**, un **main** et un **footer**,
 
 ## Fonctionnalités
 
-- **Gestion des tâches** (Signals)
+- **Gestion des tâches** (Signals + service)
+  - Toutes les opérations sont centralisées dans `TaskService`
   - Ajouter une tâche (`update`)
   - Cocher / décocher une tâche (`update` + `map`)
   - Supprimer une tâche (`update` + `filter`)
   - Vider la liste (`set`)
   - Compteur de tâches en direct
   - `effect()` qui journalise les changements du signal
+  - `TaskList` injecte le service avec `inject()` et lit `tasks` en lecture seule (`asReadonly()`)
 
 - **Formulaire de profil**
   - Email géré par un **signal** + validation avec `computed()` (format `nom@domaine.com`)
@@ -55,10 +57,11 @@ La page est structurée avec un **header sticky**, un **main** et un **footer**,
 | Notion Angular | Où |
 | --- | --- |
 | `@Component` standalone | Tous les composants |
-| `signal()` | `task-list`, `profile-form` |
+| `signal()`, `asReadonly()` | `TaskService`, `profile-form` |
 | `computed()` | Validation de l'email, message d'erreur |
 | `effect()` | Journalisation des tâches |
-| `set()` / `update()` | Liste des tâches |
+| `set()` / `update()` | `TaskService` (liste des tâches) |
+| Service + injection de dépendances (`@Injectable({ providedIn: 'root' })`, `inject()`) | `TaskService` injecté dans `TaskList` |
 | `@if` / `@for` (nouvelle syntaxe) | Templates |
 | `[(ngModel)]` (FormsModule) | Nom du profil, nouvelle tâche |
 | Validation template-driven (`ngModel`, `required`, `errors`) | Formulaire de profil |
@@ -84,10 +87,13 @@ front-end/
 │       ├── app.routes.ts
 │       ├── home/                      # Section Accueil
 │       ├── about/                     # Section À propos
-│       ├── task-list/                 # Liste de tâches (Signals)
+│       ├── task-list/                 # Liste de tâches (Signals + TaskService)
 │       ├── profile-form/              # Formulaire (Signal + ngModel)
 │       ├── models/
-│       │   └── profile.model.ts        # Modèle de données Profile
+│       │   ├── profile.model.ts        # Modèle de données Profile
+│       │   └── task.model.ts           # Modèle de données Task
+│       ├── services/
+│       │   └── task.service.ts         # Service partagé de gestion des tâches
 │       └── pipes/
 │           └── task-color-pipe.ts     # Pipe personnalisé
 ├── angular.json
@@ -128,9 +134,15 @@ npm test
 
 Les tests unitaires utilisent [Vitest](https://vitest.dev/).
 
-> ⚠️ `app.spec.ts` attend encore `Hello, front-end` et échoue : c'est un test resté de la génération initiale du projet, à mettre à jour.
-
 ## Journal des modifications
+
+### 2026-12-28 · Service TaskService et injection de dépendances
+
+- **Ajout** de `TaskService` (`src/app/services/task.service.ts`) avec `@Injectable({ providedIn: 'root' })` : une seule instance partagée dans l'application.
+- **Ajout** du modèle `Task` dans `src/app/models/task.model.ts`.
+- **Déplacement** de l'ajout, la suppression, le cochage et le vidage des tâches dans `TaskService`.
+- **Injection** du service dans `TaskList` avec `inject()`, la liste est lue via `asReadonly()`.
+- **Allègement** de `TaskList` : le composant affiche, le service gère les données.
 
 ### 2026-12-19 · Formulaire de profil → parent
 

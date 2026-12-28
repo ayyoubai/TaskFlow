@@ -5,6 +5,7 @@ Application web d'apprentissage construite avec **Angular 22** : gestion d'une l
 ## Fonctionnalités
 
 - **Tâches** : ajouter, cocher / décocher, supprimer, vider la liste (état réactif avec Signals)
+- **Service partagé** : `TaskService` centralise la logique des tâches et est injecté dans le composant `TaskList`
 - **Profil** : formulaire avec email validé par Signals et nom géré par `ngModel`
 - **Communication enfant → parent** : le formulaire envoie le profil au composant racine via `output()`
 - **Interface** : header sticky, navigation par sections, footer, design responsive
@@ -47,6 +48,7 @@ npm run build
 ## Ce qui a été mis en pratique
 
 - `signal()`, `computed()`, `effect()`, `set()` / `update()`
+- Services et injection de dépendances (`@Injectable({ providedIn: 'root' })`, `inject()`)
 - Formulaires template-driven avec `[(ngModel)]` et validation
 - Modèle de données TypeScript (`Profile`) et `output()` enfant → parent
 - Pipe personnalisé, nouvelle syntaxe `@if` / `@for`
