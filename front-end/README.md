@@ -46,6 +46,12 @@ La page est structurée avec un **header sticky**, un **main** et un **footer**,
   - Enregistrement conditionnel + réinitialisation
   - Le profil validé est **envoyé au parent** via `output()` : `ProfileForm` (enfant) → `App` (parent)
 
+- **API publique** (`ApiTasks`)
+  - Consommation de **JSONPlaceholder** (`/todos?_limit=5`), API gratuite sans clé
+  - Appel HTTP via `HttpClient` dans `ApiService` (`getTodos()` retourne un `Observable`)
+  - Affichage des données reçues : états chargement, erreur, liste des tâches
+  - Bouton « Recharger » pour relancer l'appel
+
 - **Modale réutilisable** (`Modal`)
   - Titre reçu par `input()` : `<app-modal title="...">`
   - Contenu HTML projeté par le parent avec `<ng-content />`
@@ -74,6 +80,8 @@ La page est structurée avec un **header sticky**, un **main** et un **footer**,
 | `output()` (communication enfant → parent) | `ProfileForm` → `App` |
 | `input()` (données parent → enfant) | `Modal` (titre) |
 | `<ng-content />` (projection de contenu) | `Modal` utilisé dans `App` |
+| `HttpClient` + `provideHttpClient()` | `ApiService`, `app.config.ts` |
+| Consommation d'une API REST (`Observable`, `subscribe`) | `ApiTasks` → JSONPlaceholder |
 | Pipe personnalisé | `task-color-pipe.ts` |
 | Interpolation & property binding | Tous les templates |
 | Styles SCSS scopés + variables CSS | Tous les composants |
@@ -99,10 +107,13 @@ front-end/
 │       ├── profile-form/              # Formulaire (Signal + ngModel)
 │       ├── models/
 │       │   ├── profile.model.ts        # Modèle de données Profile
-│       │   └── task.model.ts           # Modèle de données Task
+│       │   ├── task.model.ts           # Modèle de données Task
+│       │   └── api-todo.model.ts       # Modèle de données de l'API
 │       ├── modal/                     # Modale réutilisable (input + ng-content)
+│       ├── api-tasks/                 # Affichage des tâches de l'API (HttpClient)
 │       ├── services/
-│       │   └── task.service.ts         # Service partagé de gestion des tâches
+│       │   ├── task.service.ts         # Service partagé de gestion des tâches
+│       │   └── api.service.ts          # Service d'appel HTTP (JSONPlaceholder)
 │       └── pipes/
 │           └── task-color-pipe.ts     # Pipe personnalisé
 ├── angular.json
@@ -144,6 +155,14 @@ npm test
 Les tests unitaires utilisent [Vitest](https://vitest.dev/).
 
 ## Journal des modifications
+
+### 2026-12-28 · Consommation d'une API avec HttpClient
+
+- **Ajout** de `provideHttpClient()` dans `app.config.ts`.
+- **Ajout** de `ApiService` (`src/app/services/api.service.ts`) : `getTodos()` appelle JSONPlaceholder avec `HttpClient`.
+- **Ajout** du modèle `ApiTodo` (`src/app/models/api-todo.model.ts`).
+- **Ajout** du composant `ApiTasks` : chargement, erreur, affichage des tâches reçues et bouton « Recharger ».
+- **Ajout** d'un lien « API » dans la navigation (header et footer).
 
 ### 2026-12-28 · ng-content et composant Modal réutilisable
 

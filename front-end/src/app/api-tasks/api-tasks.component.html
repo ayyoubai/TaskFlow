@@ -1,0 +1,29 @@
+<section class="api-card">
+  <header class="api-card__header">
+    <div>
+      <h2>Tâches depuis une API</h2>
+      <p class="api-card__subtitle">JSONPlaceholder · HttpClient</p>
+    </div>
+    <button type="button" (click)="loadTodos()" [disabled]="loading()">
+      Recharger
+    </button>
+  </header>
+
+  @if (loading()) {
+    <p class="api-status">Chargement des données…</p>
+  } @else if (error()) {
+    <p class="api-status api-status--error">{{ error() }}</p>
+  } @else {
+    <ul>
+      @for (todo of todos(); track todo.id) {
+        <li [class.completed]="todo.completed">
+          <span class="api-id">#{{ todo.id }}</span>
+          <span class="api-title">{{ todo.title }}</span>
+          <span class="api-badge">
+            {{ todo.completed ? 'Terminée' : 'En cours' }}
+          </span>
+        </li>
+      }
+    </ul>
+  }
+</section>
